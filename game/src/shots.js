@@ -34,6 +34,18 @@ export function applyShotScene(state, name) {
     state.mode = 'flight'; state.showTitle = false; state.scanning = true; state.scanPulse = 150; state.fuel = 64; state.hull = 82; state.cores = 18; state.samples = 4; state.artifacts = 3; state.cataloged = 7; state.day = 6;
     for (const p of state.world.planets.slice(0, 7)) p.scanned = true; ringed.scanned = false;
     placeShipNear(state, 5, -215, 95);
+    // Asteroid belt staged as one textured band crossing the bottom-right
+    // corner, tagged so the hull hazard reads at a glance.
+    state.world.asteroids.forEach((rock, i) => {
+      if (i < 11) { rock.x = ringed.x + 55 + i * 19; rock.y = ringed.y + 300 + i * 11 + (i % 3) * 14; rock.r = 8 + (i % 4) * 3.5; rock.vx = 0; rock.vy = 0; }
+    });
+    state.beltTag = { x: ringed.x + 168, y: ringed.y + 282 };
+    // Two raw signals inside the scan ring resolve with labels, so the scan
+    // visibly answers: an artifact signature and a metal-vein return.
+    state.scanSignals = [
+      { x: state.ship.x + 40, y: state.ship.y - 120, label: '? SIGNAL — artifact signature', color: '#ffd700' },
+      { x: state.ship.x - 88, y: state.ship.y + 118, label: '◆ SIGNAL — dense metal veins', color: '#7ef0e0' },
+    ];
     seedLog(state, [['Scanning Low Lantern — rings detected…', 'scan'], ['Scanned Sable Reach: Teal Shallows, calm skies.', 'scan'], ['Supply cache opened: +12 fuel.', 'find'], ['Lantern Dock: +45 fuel, hull patched.', 'find']]);
   } else if (name === 'surface') {
     const target = state.world.planets[1]; target.scanned = true; target.visited = true;
