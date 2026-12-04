@@ -22,9 +22,17 @@ export function createGame(seed = 1) {
   addLog(state, `First beacon: ${start.name} — ${start.biome.label}.`, 'info');
   return state;
 }
+export function logTagFor(text, kind = 'info') {
+  const t = String(text).toLowerCase();
+  if (kind === 'danger' || t.includes('strike') || t.includes('hazard') || t.includes('breach')) return 'HAZARD';
+  if (kind === 'scan' || t.startsWith('scanned') || t.startsWith('scanning')) return 'SCAN';
+  if (kind === 'land' || t.startsWith('landed') || t.startsWith('launched')) return 'LAND';
+  if (t.includes('artifact recovered') || t.includes('lost artifact')) return 'ARTIFACT';
+  return 'INFO';
+}
 export function addLog(state, text, kind = 'info') {
   const stamp = `Day ${state.day} · ${String(Math.floor(state.time / 60)).padStart(2, '0')}:${String(Math.floor(state.time % 60)).padStart(2, '0')}`;
-  state.log.unshift({ stamp, text, kind });
+  state.log.unshift({ stamp, text, kind, tag: logTagFor(text, kind) });
   if (state.log.length > 14) state.log.pop();
 }
 export function startExpedition(state) { state.mode = 'flight'; state.showTitle = false; addLog(state, 'Engines lit. The Verge is yours to map.', 'goal'); }

@@ -43,18 +43,20 @@ export function applyShotScene(state, name) {
     // Two raw signals inside the scan ring resolve with labels, so the scan
     // visibly answers: an artifact signature and a metal-vein return.
     state.scanSignals = [
-      { x: state.ship.x + 40, y: state.ship.y - 120, label: '? SIGNAL — artifact signature', color: '#ffd700' },
-      { x: state.ship.x - 88, y: state.ship.y + 118, label: '◆ SIGNAL — dense metal veins', color: '#7ef0e0' },
+      { x: state.ship.x + 40, y: state.ship.y - 120, label: '? SIGNAL — Artifact signature', color: '#ffd700' },
+      { x: state.ship.x - 88, y: state.ship.y + 118, label: '◆ SIGNAL — Dense metal veins', color: '#7ef0e0' },
     ];
     seedLog(state, [['Scanning Low Lantern — rings detected…', 'scan'], ['Scanned Sable Reach: Teal Shallows, calm skies.', 'scan'], ['Supply cache opened: +12 fuel.', 'find'], ['Lantern Dock: +45 fuel, hull patched.', 'find']]);
   } else if (name === 'surface') {
     const target = state.world.planets[1]; target.scanned = true; target.visited = true;
-    state.mode = 'surface'; state.showTitle = false; state.landedPlanet = target; state.fuel = 58; state.cores = 21; state.samples = 5; state.artifacts = 3; state.cataloged = 8; state.day = 7;
+    state.mode = 'surface'; state.showTitle = false; state.landedPlanet = target; state.fuel = 58; state.cores = 21; state.samples = 5; state.artifacts = 4; state.cataloged = 8; state.day = 7;
+    state.artifactBanner = '★ ARTIFACT RECOVERED — 4/5';
     target.sites = [{ id: 0, x: 640, y: 260, kind: 'artifact', collected: false }, { id: 1, x: 300, y: 470, kind: 'sample', collected: false }, { id: 2, x: 760, y: 500, kind: 'cache', collected: false }, { id: 3, x: 180, y: 230, kind: 'sample', collected: false }];
     state.rover = { x: 520, y: 330, angle: -0.4 };
-    seedLog(state, [[`Landed on ${target.name} — ${target.biome.label}.`, 'land'], ['Sample gathered — bright mineral veins.', 'find'], ['Artifact signal strong to the east…', 'scan'], ['Rover nominal. Watch the glass storms.', 'info']]);
+    seedLog(state, [[`Landed on ${target.name} — ${target.biome.label}.`, 'land'], ['Sample gathered — Bright mineral veins.', 'find'], ['Artifact signal strong to the east…', 'scan'], ['Lost artifact recovered! (4/5)', 'win'], ['Rover nominal. Watch the glass storms.', 'info']]);
   } else if (name === 'victory') {
     state.mode = 'victory'; state.showTitle = false; state.ended = true; state.fuel = 37; state.hull = 76; state.cores = 34; state.samples = 11; state.artifacts = 5; state.cataloged = 10; state.day = 11;
+    state.highlights = ['Moth Garden — The fifth artifact, home at last.', 'Low Lantern — Rings charted, dock lights green.', 'Pale Cartographer — Frost rivers, fully mapped.'];
     for (const p of state.world.planets) p.scanned = true;
     placeShipNear(state, 2, -240, 100);
     seedLog(state, [['Expedition complete — every world cataloged!', 'win'], ['Fifth artifact recovered on Moth Garden!', 'win'], ['Scanned Pale Cartographer: Frost Hollow.', 'scan'], ['Final sample logged. Samples: 11.', 'find']]);
