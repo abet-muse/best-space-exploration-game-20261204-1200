@@ -1,0 +1,46 @@
+// Driftlight Verge — tuning constants for the whole expedition.
+// One place for balance numbers so routes, fuel and risk stay readable.
+export const CONFIG = {
+  worldWidth: 4200,
+  worldHeight: 3200,
+  planetCount: 10,
+  asteroidCount: 46,
+  artifactsToWin: 5,
+  planetsToCatalog: 10,
+  expeditionDays: 12,
+  startFuel: 100,
+  maxFuel: 120,
+  startHull: 100,
+  maxHull: 100,
+  thrustAccel: 260,
+  thrustFuelPerSecond: 2.4,
+  driftDamping: 0.995,
+  scanRadius: 360,
+  scanFuelPerSecond: 0.7,
+  landDistance: 120,
+  shipRadius: 14,
+  stationRefuelCores: 3,
+  stationFuelPack: 45,
+  gasGiantScoopPerSecond: 9,
+  asteroidDamage: 9,
+  surfaceSpeed: 150,
+  sampleValueCores: 1,
+  artifactValueCores: 4,
+  canvasDesignWidth: 1280,
+  canvasDesignHeight: 720,
+  logPanelWidth: 308,
+  hudHeight: 54,
+};
+export const BIOMES = [
+  { key: 'ember', label: 'Ember Wastes', ground: '#7a3b2e', accent: '#ffb347' },
+  { key: 'verdant', label: 'Verdant Shelf', ground: '#2e6b4f', accent: '#9be15d' },
+  { key: 'frost', label: 'Frost Hollow', ground: '#5b7fa6', accent: '#dff3ff' },
+  { key: 'ochre', label: 'Ochre Dunes', ground: '#8a6d3b', accent: '#ffe08a' },
+  { key: 'violet', label: 'Violet Mire', ground: '#5a3d7a', accent: '#d9a7ff' },
+  { key: 'teal', label: 'Teal Shallows', ground: '#1f6f78', accent: '#7ef0e0' },
+];
+export const PLANET_NAMES = [
+  'Vespera', 'Kallisto Minor', 'Threnody', 'Ondine', 'Brassica Prime',
+  'Low Lantern', 'Sable Reach', 'Ivo', 'Cinderella Rock', 'Moth Garden',
+  'Pale Cartographer', 'Junipers Rest',
+];
