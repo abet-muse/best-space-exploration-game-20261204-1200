@@ -14,10 +14,21 @@ export function applyShotScene(state, name) {
   const ringed = state.world.planets[5];
   if (name === 'cover') {
     state.mode = 'flight'; state.showTitle = true; state.fuel = 86; state.cores = 14; state.samples = 3; state.artifacts = 2; state.cataloged = 6; state.day = 4;
-    for (const p of state.world.planets.slice(0, 6)) p.scanned = true;
-    placeShipNear(state, 5, -250, 120);
-    // Frame the ringed planet and the ship below the title banner, not behind it.
-    state.camera.x = ringed.x - 690; state.camera.y = ringed.y - 505;
+    for (const p of state.world.planets.slice(0, 7)) p.scanned = true;
+    // Living-story staging: the ringed world looms large at centre-right,
+    // three distinctly coloured worlds share the frame, an asteroid cluster
+    // drifts above, and the ship thrusts toward the ringed world on an arc.
+    ringed.radius = 92;
+    const violet = state.world.planets[4]; violet.x = ringed.x - 400; violet.y = ringed.y - 90; violet.radius = 40;
+    const tealMoon = state.world.planets[6]; tealMoon.x = ringed.x + 215; tealMoon.y = ringed.y - 208; tealMoon.radius = 36;
+    const frost = state.world.planets[2]; frost.x = ringed.x + 215; frost.y = ringed.y + 230; frost.radius = 30;
+    state.world.asteroids.forEach((rock, i) => {
+      if (i < 7) { rock.x = ringed.x - 305 + i * 30; rock.y = ringed.y - 175 + (i % 3) * 24; rock.r = 7 + (i % 4) * 3; }
+    });
+    placeShipNear(state, 5, -310, 140);
+    state.ship.angle = Math.atan2(ringed.y - state.ship.y, ringed.x - state.ship.x); state.ship.flame = 1.3;
+    // Ringed world centre-screen at (625, 365); central playfield wide open.
+    state.camera.x = ringed.x - 625; state.camera.y = ringed.y - 365;
     seedLog(state, [['Scanned Low Lantern: Violet Mire, glass storms.', 'scan'], ['Sample gathered on Ondine. Samples: 3.', 'find'], ['Landed on Threnody — Ochre Dunes.', 'land'], ['Lost artifact recovered on Ivo! (2/5)', 'win'], ['Asteroid strike! Hull at 91%.', 'danger']]);
   } else if (name === 'flight') {
     state.mode = 'flight'; state.showTitle = false; state.scanning = true; state.scanPulse = 150; state.fuel = 64; state.hull = 82; state.cores = 18; state.samples = 4; state.artifacts = 3; state.cataloged = 7; state.day = 6;
